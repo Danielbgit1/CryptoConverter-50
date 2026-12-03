@@ -21,6 +21,5 @@ def main():
     handler = CryptoHandler()
     
 
-
 if __name__ == "__main__":
     main()

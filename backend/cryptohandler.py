@@ -51,7 +51,27 @@ class CryptoHandler:
         return None
 
     def convert(self, source, target, amount):
-        pass
+        coins = self.get_markets()
+
+        if source == "usd":
+            source_price = 1
+        else:
+            source_coin = self.find_coin(coins, source)
+            if source_coin is None:
+                raise ValueError(f"could not find coin: {source}")
+            source_price = source_coin["price"]
+
+        if target == "usd":
+            target_price = 1
+        else:
+            target_coin = self.find_coin(coins, target)
+            if target_coin is None:
+                raise ValueError(f"Could not find coin: {target}")
+            target_price = target_coin["price"]
+
+        value_in_usd = self.calculate_value(amount, source_price)
+        return value_in_usd / target_price
+
 
     def get_history(self, coin_id, days):
         pass
