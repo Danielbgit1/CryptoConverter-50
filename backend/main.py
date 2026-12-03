@@ -19,8 +19,7 @@ def run_menu():
 
 def main():
     handler = CryptoHandler()
-    coins = handler.get_markets()
-    print(coins[0])
+    
 
 
 if __name__ == "__main__":
