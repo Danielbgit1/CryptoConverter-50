@@ -51,17 +51,28 @@ class CryptoHandler:
         return None
 
     def convert(self, source, target, amount):
-        coins = self.get_markets()
+        fiats = ("usd", "eur", "sek")
 
-        if source == "usd":
+        if source in fiats and target in fiats:
+            raise ValueError("Fiat to fiat conversion is not supported yet")
+
+        price_currency = "usd"
+        if source in ("eur", "sek"):
+            price_currency = source
+        elif target in ("eur", "sek"):
+            price_currency = target
+
+        coins = self.get_markets(currency=price_currency)
+
+        if source in fiats:
             source_price = 1
         else:
             source_coin = self.find_coin(coins, source)
             if source_coin is None:
-                raise ValueError(f"could not find coin: {source}")
+                raise ValueError(f"Could not find coin: {source}")
             source_price = source_coin["price"]
 
-        if target == "usd":
+        if target in fiats:
             target_price = 1
         else:
             target_coin = self.find_coin(coins, target)
@@ -69,9 +80,8 @@ class CryptoHandler:
                 raise ValueError(f"Could not find coin: {target}")
             target_price = target_coin["price"]
 
-        value_in_usd = self.calculate_value(amount, source_price)
-        return value_in_usd / target_price
-
+        value = self.calculate_value(amount, source_price)
+        return value / target_price
 
     def get_history(self, coin_id, days):
         pass
