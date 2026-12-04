@@ -84,4 +84,31 @@ class CryptoHandler:
         return value / target_price
 
     def get_history(self, coin_id, days):
-        pass
+        response = requests.get(
+            f"https://api.coingecko.com/api/v3/coins/{coin_id}/market_chart",
+            params={
+                "vs_currency": "usd",
+                "days": days,
+            },
+            timeout=10,
+        )
+        data = response.json()
+        points = []
+        for pair in data["prices"]:
+            points.append({
+                "t": pair[0],
+                "price": pair[1],
+            })
+
+        prices = [point["price"] for point in points]
+        first = prices[0]
+        last = prices[-1]
+        stats = {
+            "high": max(prices),
+            "low": min(prices),
+            "first": first,
+            "last": last,
+            "changePct": (last - first) / first * 100,
+        }
+
+        return {"points": points, "stats": stats}
