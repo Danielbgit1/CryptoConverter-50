@@ -95,10 +95,12 @@ class CryptoHandler:
         data = response.json()
         points = []
         for pair in data["prices"]:
-            points.append({
-                "t": pair[0],
-                "price": pair[1],
-            })
+            points.append(
+                {
+                    "t": pair[0],
+                    "price": pair[1],
+                }
+            )
 
         prices = [point["price"] for point in points]
         first = prices[0]
@@ -111,4 +113,17 @@ class CryptoHandler:
             "changePct": (last - first) / first * 100,
         }
 
-        return {"points": points, "stats": stats}
+        coins = self.get_markets()
+        coin = self.find_coin(coins, coin_id)
+        if coin is None:
+            raise ValueError(f"Could not find coin: {coin_id}")
+
+        return {
+            "coinId": coin_id,
+            "symbol": coin["symbol"],
+            "name": coin["name"],
+            "days": days,
+            "currency": "usd",
+            "points": points,
+            "stats": stats,
+        }
