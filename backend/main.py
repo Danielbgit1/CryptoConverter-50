@@ -17,8 +17,13 @@ def convert_money(handler):
     print(f"{amount} {source.upper()} = {result} {target.upper()}")
 
 
-def show_history():
-    pass
+def show_history(handler):
+    coin = input("Coin (for example bitcoin or btc): ")
+    days = int(input("Number of days: "))
+    history = handler.get_history(coin, days)
+    print(history["name"], history["symbol"])
+    print(len(history["points"]))
+    print(history["stats"])
 
 
 def run_menu(handler):
@@ -34,7 +39,7 @@ def run_menu(handler):
         elif choice == "2":
             convert_money(handler)
         elif choice == "3":
-            show_history()
+            show_history(handler)
         elif choice == "0":
             break
         else:
