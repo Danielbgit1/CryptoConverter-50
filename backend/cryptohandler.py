@@ -1,4 +1,5 @@
 import requests
+from datetime import datetime, timezone
 
 
 class CryptoHandler:
@@ -126,4 +127,5 @@ class CryptoHandler:
             "currency": "usd",
             "points": points,
             "stats": stats,
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
         }
