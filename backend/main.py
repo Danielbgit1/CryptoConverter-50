@@ -1,4 +1,4 @@
-from cryptohandler import CryptoHandler
+from cryptohandler import CryptoHandler, CoinGeckoError
 
 
 def show_coins(handler):
@@ -46,6 +46,8 @@ def run_menu(handler):
             else:
                 print("Please choose 0, 1, 2 or 3.")
         except ValueError as error:
+            print(error)
+        except CoinGeckoError as error:
             print(error)
 
 

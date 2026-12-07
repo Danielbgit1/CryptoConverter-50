@@ -6,6 +6,10 @@ import requests
 CACHE_SECONDS = 60
 
 
+class CoinGeckoError(Exception):
+    pass
+
+
 class CryptoHandler:
     def __init__(self):
         self.cache = {}
@@ -22,16 +26,20 @@ class CryptoHandler:
             if now - saved_at < CACHE_SECONDS:
                 return coins
 
-        response = requests.get(
-            "https://api.coingecko.com/api/v3/coins/markets",
-            params={
-                "vs_currency": currency,
-                "per_page": limit,
-                "price_change_percentage": "24h,7d",
-                "sparkline": "true",
-            },
-            timeout=10,
-        )
+        try:
+            response = requests.get(
+                "https://api.coingecko.com/api/v3/coins/markets",
+                params={
+                    "vs_currency": currency,
+                    "per_page": limit,
+                    "price_change_percentage": "24h,7d",
+                    "sparkline": "true",
+                },
+                timeout=10,
+            )
+        except requests.exceptions.RequestException as error:
+            raise CoinGeckoError("Could not reach CoinGecko") from error
+
         data = response.json()
         coins = []
         for item in data:
@@ -103,14 +111,18 @@ class CryptoHandler:
         if coin is None:
             raise ValueError(f"Could not find coin: {coin_id}")
 
-        response = requests.get(
-            f"https://api.coingecko.com/api/v3/coins/{coin['id']}/market_chart",
-            params={
-                "vs_currency": "usd",
-                "days": days,
-            },
-            timeout=10,
-        )
+        try:
+            response = requests.get(
+                f"https://api.coingecko.com/api/v3/coins/{coin['id']}/market_chart",
+                params={
+                    "vs_currency": "usd",
+                    "days": days,
+                },
+                timeout=10,
+            )
+        except requests.exceptions.RequestException as error:
+            raise CoinGeckoError("Could not reach CoinGecko") from error
+
         data = response.json()
         if "prices" not in data:
             raise ValueError(f"Could not find coin: {coin_id}")
