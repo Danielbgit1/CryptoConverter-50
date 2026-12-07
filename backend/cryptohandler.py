@@ -1,17 +1,27 @@
 from datetime import datetime, timezone
+import time
 
 import requests
+
+CACHE_SECONDS = 60
 
 
 class CryptoHandler:
     def __init__(self):
-        self.coins = []
-        self.currency = "usd"
+        self.cache = {}
 
     def calculate_value(self, amount, price):
         return amount * price
 
     def get_markets(self, force=False, currency="usd", limit=50):
+        now = time.time()
+        cached = self.cache.get(currency)
+
+        if not force and cached is not None:
+            saved_at, coins = cached
+            if now - saved_at < CACHE_SECONDS:
+                return coins
+
         response = requests.get(
             "https://api.coingecko.com/api/v3/coins/markets",
             params={
@@ -41,6 +51,8 @@ class CryptoHandler:
                     "sparkline": item["sparkline_in_7d"]["price"],
                 }
             )
+
+        self.cache[currency] = (now, coins)
         return coins
 
     def find_coin(self, coins, name):
@@ -86,8 +98,13 @@ class CryptoHandler:
         return value / target_price
 
     def get_history(self, coin_id, days):
+        coins = self.get_markets()
+        coin = self.find_coin(coins, coin_id)
+        if coin is None:
+            raise ValueError(f"Could not find coin: {coin_id}")
+
         response = requests.get(
-            f"https://api.coingecko.com/api/v3/coins/{coin_id}/market_chart",
+            f"https://api.coingecko.com/api/v3/coins/{coin['id']}/market_chart",
             params={
                 "vs_currency": "usd",
                 "days": days,
@@ -97,6 +114,7 @@ class CryptoHandler:
         data = response.json()
         if "prices" not in data:
             raise ValueError(f"Could not find coin: {coin_id}")
+
         points = []
         for pair in data["prices"]:
             points.append(
@@ -117,13 +135,8 @@ class CryptoHandler:
             "changePct": (last - first) / first * 100,
         }
 
-        coins = self.get_markets()
-        coin = self.find_coin(coins, coin_id)
-        if coin is None:
-            raise ValueError(f"Could not find coin: {coin_id}")
-
         return {
-            "coinId": coin_id,
+            "coinId": coin["id"],
             "symbol": coin["symbol"],
             "name": coin["name"],
             "days": days,
