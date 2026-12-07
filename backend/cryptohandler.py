@@ -95,6 +95,8 @@ class CryptoHandler:
             timeout=10,
         )
         data = response.json()
+        if "prices" not in data:
+            raise ValueError(f"Could not find coin: {coin_id}")
         points = []
         for pair in data["prices"]:
             points.append(

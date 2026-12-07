@@ -34,16 +34,19 @@ def run_menu(handler):
         print("0. Quit")
         choice = input("Choose an option: ")
 
-        if choice == "1":
-            show_coins(handler)
-        elif choice == "2":
-            convert_money(handler)
-        elif choice == "3":
-            show_history(handler)
-        elif choice == "0":
-            break
-        else:
-            print("Please choose 0, 1, 2 or 3.")
+        try:
+            if choice == "1":
+                show_coins(handler)
+            elif choice == "2":
+                convert_money(handler)
+            elif choice == "3":
+                show_history(handler)
+            elif choice == "0":
+                break
+            else:
+                print("Please choose 0, 1, 2 or 3.")
+        except ValueError as error:
+            print(error)
 
 
 def main():
