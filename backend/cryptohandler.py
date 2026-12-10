@@ -1,5 +1,5 @@
-from datetime import datetime, timezone
 import time
+from datetime import datetime, timezone
 
 import requests
 
@@ -65,11 +65,17 @@ class CryptoHandler:
 
     def find_coin(self, coins, name):
         needle = name.lower()
+
+        for coin in coins:
+            if coin["id"].lower() == needle:
+                return coin
+
         for coin in coins:
             name_match = coin["name"].lower() == needle
             symbol_match = coin["symbol"].lower() == needle
             if name_match or symbol_match:
                 return coin
+
         return None
 
     def convert(self, source, target, amount):
