@@ -1,0 +1,86 @@
+:root {
+  /* Colour roles. Six values carry the page, two more carry direction. */
+  --canvas: #0a0b0d;
+  --canvas-soft: #0d0f12;
+  --surface: #101216;
+  --surface-raised: #15181d;
+  --surface-hover: #1a1e24;
+  --ink: #f4f1eb;
+  --ink-2: #c7c3bb;
+  --ink-soft: #a8a39b;
+  --ink-faint: #9c978e;
+  --hairline: color-mix(in oklab, var(--ink) 9%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--ink) 16%, transparent);
+  --accent: #e9b872;
+  --accent-strong: #f4d19b;
+  --accent-ink: #17110a;
+  --up: #71d9a3;
+  --down: #ef7c70;
+  --up-wash: rgba(113, 217, 163, 0.1);
+  --down-wash: rgba(239, 124, 112, 0.1);
+
+  /* Type. Two families plus a mono for data and labels. */
+  --font-display: "Archivo Variable", "Archivo", "Helvetica Neue", sans-serif;
+  --font-text: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1rem;
+  --t-lg: clamp(1.06rem, 1rem + 0.32vw, 1.22rem);
+  --t-xl: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  --t-2xl: clamp(2rem, 1.5rem + 2vw, 3.1rem);
+  --t-3xl: clamp(2.6rem, 1.7rem + 3.6vw, 4.7rem);
+  --t-hero: clamp(2.85rem, 1.8rem + 5.4vw, 6rem);
+
+  --track-tight: -0.045em;
+  --track-snug: -0.025em;
+  --track-normal: -0.008em;
+  --track-wide: 0.1em;
+
+  --leading-none: 0.96;
+  --leading-tight: 1.08;
+  --leading-body: 1.65;
+  --measure: 60ch;
+
+  /* 4px base, with the middle steps a 8-only scale misses. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --maxw: 78rem;
+  --section: clamp(4.75rem, 9vw, 8.5rem);
+  --header-h: 68px;
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+
+  --shadow-1:
+    0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 18px -8px rgba(0, 0, 0, 0.42);
+  --shadow-2:
+    0 2px 6px rgba(0, 0, 0, 0.28), 0 18px 44px -18px rgba(0, 0, 0, 0.65),
+    0 48px 90px -40px rgba(0, 0, 0, 0.6);
+  --shadow-3:
+    0 4px 10px rgba(0, 0, 0, 0.35), 0 28px 70px -24px rgba(0, 0, 0, 0.8);
+  --edge: inset 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent);
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --d-fast: 150ms;
+  --d-base: 240ms;
+
+  --z-header: 60;
+  --z-menu: 120;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}

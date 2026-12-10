@@ -1,0 +1,494 @@
+/* --------------------------------------------------------------- coin icons */
+
+.coin-icon {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+
+.coin-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coin-icon__fallback {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+.coin-icon--fiat {
+  border-color: color-mix(in oklab, var(--accent) 28%, transparent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.coin-icon--sek {
+  font-size: 0.625rem;
+  letter-spacing: -0.02em;
+}
+
+/* --------------------------------------------------------------- coin select */
+
+.coin-select {
+  position: relative;
+  width: 100%;
+}
+
+.coin-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--ink) 2.2%, transparent);
+  text-align: left;
+  transition:
+    border-color var(--d-fast) var(--ease),
+    background-color var(--d-fast) var(--ease);
+}
+
+.coin-select__trigger:hover {
+  border-color: var(--hairline-strong);
+  background: color-mix(in oklab, var(--ink) 3.6%, transparent);
+}
+
+.coin-select__trigger[aria-expanded="true"] {
+  border-color: color-mix(in oklab, var(--accent) 38%, var(--hairline-strong));
+  background: var(--surface-raised);
+}
+
+.coin-select__trigger:disabled {
+  opacity: 0.5;
+}
+
+.coin-select__value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.coin-select__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.coin-select__name {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.9063rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coin-select__symbol {
+  margin-top: 1px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.coin-select__placeholder {
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+}
+
+.coin-select__chevron {
+  flex: none;
+  color: var(--ink-soft);
+  transition: transform 200ms var(--ease);
+}
+
+.coin-select__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* ------------------------------------------------------------------ dropdown */
+
+.coin-menu {
+  position: fixed;
+  z-index: var(--z-menu);
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: #111418;
+  box-shadow: var(--shadow-3), var(--edge);
+  transform-origin: top center;
+}
+
+.coin-menu__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 9px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-faint);
+}
+
+.coin-menu__search input {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+.coin-menu__search input::placeholder {
+  color: var(--ink-faint);
+}
+
+.coin-menu__list {
+  max-height: 284px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px 0;
+  scrollbar-color: color-mix(in oklab, var(--ink) 20%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.coin-option {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  text-align: left;
+  transition: background-color 120ms var(--ease);
+}
+
+.coin-option[data-active] {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.coin-option[aria-selected="true"] {
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+
+.coin-option__name {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.8438rem;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coin-option__symbol {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+}
+
+.coin-option__price {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.coin-menu__empty {
+  padding: 24px 12px;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.coin-menu__foot {
+  padding: 8px 10px 4px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------- amount input */
+
+.amount-field {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 2px 9px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.amount-field::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms var(--ease);
+}
+
+.amount-field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.amount-field__input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+}
+
+.amount-field__suffix {
+  flex: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7188rem;
+  letter-spacing: 0.08em;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.preset {
+  padding: 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.03em;
+  transition:
+    color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    background-color var(--d-fast) var(--ease);
+}
+
+.preset:hover {
+  color: var(--ink-2);
+  border-color: var(--hairline-strong);
+}
+
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--accent) 38%, transparent);
+  background: color-mix(in oklab, var(--accent) 7%, transparent);
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------- result field */
+
+.result-field {
+  display: flex;
+  align-items: baseline;
+  min-height: 3.3rem;
+  padding: 2px 2px 9px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.result-field__value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+  transition: opacity 180ms var(--ease);
+}
+
+.result-field__value.is-refreshing {
+  opacity: 0.55;
+}
+
+.result-field__code {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7188rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.result-field__error {
+  max-width: 46ch;
+  color: var(--down);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.result-field__skeleton {
+  display: block;
+  width: 62%;
+  height: 2rem;
+  border-radius: var(--r-xs);
+  background: linear-gradient(
+    100deg,
+    rgba(244, 241, 235, 0.045) 20%,
+    rgba(244, 241, 235, 0.09) 38%,
+    rgba(244, 241, 235, 0.045) 56%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.5s var(--ease-in-out) infinite;
+}
+
+.result-field__note {
+  margin-top: 9px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------------- count up */
+
+.countup {
+  font-variant-numeric: tabular-nums;
+}
+
+.countup__roll {
+  display: inline-flex;
+  white-space: pre;
+  user-select: none;
+}
+
+.countup__affix,
+.countup__char,
+.countup__digit {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.countup__char,
+.countup__digit {
+  overflow: hidden;
+}
+
+.countup__digit {
+  position: relative;
+}
+
+.countup__strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.countup__cell {
+  height: 1.2em;
+}
+
+.countup__filters {
+  position: absolute;
+}
+
+/* ------------------------------------------------------------ split text */
+
+.split-parent {
+  display: inline-block;
+  white-space: normal;
+}
+
+.split-parent--clip {
+  overflow: hidden;
+}
+
+.split-parent--clickable {
+  cursor: pointer;
+}
+
+.split-word,
+.split-char,
+.split-line {
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------- sparkline */
+
+.sparkline {
+  color: var(--up);
+  overflow: visible;
+}
+
+.sparkline.is-down {
+  color: var(--down);
+}
+
+.sparkline--empty {
+  display: block;
+  width: 68px;
+  height: 26px;
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .amount-field__input,
+  .result-field__value {
+    font-size: 2.1rem;
+  }
+
+  .result-field {
+    min-height: 2.6rem;
+  }
+
+  .coin-menu__list {
+    max-height: 250px;
+  }
+
+  .coin-option {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+
+  .coin-option__price {
+    display: none;
+  }
+}
